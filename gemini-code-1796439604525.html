@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bahasa Indonesia Kelas 4 - Bab 5: Bertukar dan Membayar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10B981;
+      --primary-dark: #047857;
+      --secondary: #F59E0B;
+      --accent-blue: #3B82F6;
+      --accent-pink: #EC4899;
+      --bg-cream: #FFFBEB;
+      --text-dark: #1E293B;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #0F172A;
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Toolbar Navigasi & Export */
+    .toolbar {
+      position: fixed;
+      top: 16px;
+      z-index: 1000;
+      display: flex;
+      gap: 12px;
+      background: rgba(30, 41, 59, 0.9);
+      padding: 10px 20px;
+      border-radius: 50px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .toolbar button {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 600;
+    }
+
+    .btn-nav {
+      background: #334155;
+      color: #F8FAFC;
+    }
+    .btn-nav:hover { background: #475569; }
+
+    .btn-canva {
+      background: linear-gradient(135deg, #00C4CC, #7D2AE8);
+      color: white;
+      box-shadow: 0 4px 12px rgba(125, 42, 232, 0.4);
+    }
+    .btn-canva:hover { transform: scale(1.04); }
+
+    .slide-counter {
+      color: #F8FAFC;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-size: 16px;
+    }
+
+    /* Container Slide 16:9 (1280x720) */
+    .deck-wrapper {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      margin-top: 60px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: var(--bg-cream);
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 48px 64px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 10px solid #FDE68A;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header Slide */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px dashed #FCD34D;
+      padding-bottom: 16px;
+    }
+
+    .badge {
+      background: var(--primary);
+      color: white;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      padding: 8px 22px;
+      border-radius: 30px;
+      letter-spacing: 0.5px;
+    }
+
+    .slide-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 40px;
+      color: var(--primary-dark);
+      margin-top: 6px;
+    }
+
+    /* Konten & Kartu */
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+      margin: 18px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 28px 32px;
+      box-shadow: 0 8px 0 #E2E8F0;
+      border: 3px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-green { border-color: #6EE7B7; box-shadow: 0 8px 0 #A7F3D0; background: #ECFDF5; }
+    .card-amber { border-color: #FCD34D; box-shadow: 0 8px 0 #FDE68A; background: #FFFBEB; }
+    .card-blue  { border-color: #93C5FD; box-shadow: 0 8px 0 #BFDBFE; background: #EFF6FF; }
+    .card-pink  { border-color: #F9A8D4; box-shadow: 0 8px 0 #FBCFE8; background: #FDF2F8; }
+
+    h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    p, li {
+      font-size: 23px;
+      line-height: 1.5;
+      color: var(--text-dark);
+    }
+
+    ul, ol {
+      padding-left: 30px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .highlight {
+      background: #FEF08A;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      color: #854D0E;
+    }
+
+    .big-icon {
+      font-size: 54px;
+      margin-bottom: 10px;
+    }
+
+    /* Footer Slide */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Cover Khusus Slide 1 */
+    .slide-cover {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      border-color: #FBBF24;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .cover-box {
+      background: white;
+      color: var(--text-dark);
+      padding: 50px 70px;
+      border-radius: 36px;
+      box-shadow: 0 14px 0 #F59E0B;
+      max-width: 960px;
+    }
+
+    .cover-box h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 56px;
+      color: var(--primary-dark);
+      margin: 16px 0;
+    }
+
+    /* Pengaturan Cetak ke PDF agar 1 Slide = 1 Halaman Canva 16:9 */
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+      body {
+        background: white;
+        display: block;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .deck-wrapper {
+        width: 1280px;
+        height: auto;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        page-break-after: always;
+        break-after: page;
+        width: 1280px;
+        height: 720px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi Atas -->
+  <div class="toolbar">
+    <button class="btn-nav" onclick="prevSlide()">⬅ Sebelumnya</button>
+    <div class="slide-counter" id="counter">Slide 1 / 10</div>
+    <button class="btn-nav" onclick="nextSlide()">Berikutnya ➡</button>
+    <button class="btn-canva" onclick="window.print()">🖨️ Simpan PDF (Siap Edit di Canva)</button>
+  </div>
+
+  <div class="deck-wrapper">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover active">
+      <div class="cover-box">
+        <div class="big-icon">💰📒🪙</div>
+        <span class="badge" style="background:#F59E0B; font-size:22px;">BAHASA INDONESIA • KELAS 4 SD</span>
+        <h1>BAB 5: BERTUKAR DAN MEMBAYAR</h1>
+        <p style="font-size:26px; color:#475569; font-weight:700;">
+          Ide Pokok • Kebutuhan & Keinginan • Pendapat • Nilai Uang • Teks Prosedur
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: IDE POKOK & IDE PENDUKUNG -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="badge">Bagian A • Membaca Teks</span>
+          <h1 class="slide-title">1. Apa Itu Ide Pokok dan Ide Pendukung?</h1>
+        </div>
+        <div class="big-icon">📖</div>
+      </div>
+      <div class="content-area">
+        <div class="grid-2">
+          <div class="card card-green">
+            <div class="big-icon">🎯</div>
+            <h2>Ide Pokok</h2>
+            <p>Adalah <span class="highlight">gagasan utama</span> yang dibicarakan dalam satu paragraf.</p>
+          </div>
+          <div class="card card-blue">
+            <div class="big-icon">🧩</div>
+            <h2>Ide Pendukung</h2>
+            <p>Adalah keterangan yang <span class="highlight">menjelaskan</span> atau memberi contoh ide pokok.</p>
+          </div>
+        </div>
+        <div class="card card-amber">
+          <h2>💡 Cara Mudah Menemukan Ide Pokok:</h2>
+          <p>1. Baca paragraf dengan saksama. &nbsp; 2. Tanyakan: <b>"Paragraf ini membicarakan apa?"</b><br>
+          3. Pilih kalimat yang mewakili seluruh isi paragraf (biasanya di <b>awal</b> atau <b>akhir</b> paragraf).</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bab 5: Bertukar dan Membayar</span>
+        <span>Slide 2 dari 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: CONTOH PETA ISI TEKS -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="badge">Bagian A • Contoh Paragraf</span>
+          <h1 class="slide-title">2. Peta Isi Teks "Ayo, Menabung"</h1>
+        </div>
+        <div class="big-icon">🗺️</div>
+      </div>
+      <div class="content-area">
+        <div class="card" style="background:#F8FAFC;">
+          <p style="font-size:21px; color:#047857; font-weight:800;">📘 Contoh pada Buku Paket Halaman 114 (Paragraf 1):</p>
+        </div>
+        <div class="grid-2">
+          <div class="card card-green">
+            <h2>⭐ Ide Pokok Paragraf 1</h2>
+            <p style="font-size:26px; font-weight:700;">Menabung adalah menyisihkan sebagian uang.</p>
+          </div>
+          <div class="card card-amber">
+            <h2>📝 Ide Pendukung Paragraf 1</h2>
+            <p>Biasanya orang menabung karena punya tujuan, tetapi sebenarnya semua orang sebaiknya punya tabungan sebagai cadangan, seperti pepatah <b>"sedia payung sebelum hujan"</b>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bab 5: Bertukar dan Membayar</span>
+        <span>Slide 3 dari 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: KEBUTUHAN DAN KEINGINAN -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="badge">Bagian A • Mengatur Uang</span>
+          <h1 class="slide-title">3. Perbedaan Kebutuhan dan Keinginan</h1>
+        </div>
+        <div class="big-icon">⚖️</div>
+      </div>
+      <div class="content-area">
+        <div class="grid-2">
+          <div class="card card-green">
+            <div class="big-icon">🍚👕🎒</div>
+            <h2>Kebutuhan</h2>
+            <p>Sesuatu yang <span class="highlight">pokok dan harus dipenuhi</span> agar hidup berjalan baik.</p>
+            <p style="margin-top:12px;"><b>Contoh:</b> Makanan, pakaian, dan perlengkapan sekolah.</p>
+          </div>
+          <div class="card card-pink">
+            <div class="big-icon">🎮🧸🍭</div>
+            <h2>Keinginan</h2>
+            <p>Sesuatu yang <span class="highlight">tidak pokok</span>, tetapi menarik untuk dimiliki atau dilakukan.</p>
+            <p style="margin-top:12px;"><b>Contoh:</b> Mainan baru, jajan berlebihan, atau stiker lucu.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bab 5: Bertukar dan Membayar</span>
+        <span>Slide 4 dari 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: MENYAMPAIKAN PENDAPAT -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="badge">Bagian B • Berbicara & Menulis</span>
+          <h1 class="slide-title">Menyampaikan Pendapat dengan Alasan</h1>
+        </div>
+        <div class="big-icon">🗣️</div>
+      </div>
+      <div class="content-area">
+        <div class="card card-blue">
+          <h2>📐 Rumus Kalimat Pendapat yang Baik:</h2>
+          <p style="font-size:25px; font-weight:800; color:#1D4ED8;">
+            "Menurutku menabung [penting / tidak penting] karena ........................"
+          </p>
+          <p style="font-size:20px; margin-top:6px;">*Alasan yang baik sebaiknya diambil dari isi teks yang dibaca.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card card-green">
+            <h2>💬 Contoh 1</h2>
+            <p>"Menurutku menabung <b>penting</b> karena tabungan menjadi dana cadangan saat kita membutuhkan sesuatu."</p>
+          </div>
+          <div class="card card-amber">
+            <h2>💬 Contoh 2</h2>
+            <p>"Menurutku menabung <b>penting</b> karena menabung melatih kita bersabar."</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bab 5: Bertukar dan Membayar</span>
+        <span>Slide 5 dari 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ATURAN PENULISAN NILAI UANG -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="badge">Bagian C • Penulisan Rupiah</span>
+          <h1 class="slide-title">Aturan Penulisan Nilai Uang (Angka)</h1>
+        </div>
+        <div class="big-icon">💵</div>
+      </div>
+      <div class="content-area">
+        <div class="grid-2">
+          <div class="card card-amber">
+            <h2>4 Aturan Wajib Rupiah:</h2>
+            <ol>
+              <li>Lambang <b>Rp</b> ditulis di depan angka.</li>
+              <li><b>Rp</b> dan angka ditulis <b>menempel</b> (tanpa spasi & tanpa titik setelah Rp).</li>
+              <li>Setiap <b>3 angka dari belakang</b> dipisah tanda titik (<b>.</b>).</li>
+              <li>Bagian akhir ditambah koma nol nol (<b>,00</b>).</li>
+            </ol>
+          </div>
+          <div class="card card-green" style="text-align:center;">
+            <div class="big-icon">✅</div>
+            <h2>Contoh Penulisan Benar:</h2>
+            <div style="background:white; padding:24px; border-radius:20px; border:3px solid #10B981; margin:14px 0;">
+              <span style="font-family:'Fredoka',sans-serif; font-size:52px; color:#047857;">Rp14.300,00</span>
+            </div>
+            <p style="color:#DC2626; font-weight:800;">❌ Salah: Rp. 14.300 atau Rp 14300</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bab 5: Bertukar dan Membayar</span>
+        <span>Slide 6 dari 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: NILAI POSISI ANGKA & CARA MEMBACA -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="badge">Bagian C • Membaca Rupiah</span>
+          <h1 class="slide-title">Nilai Angka & Cara Menulis dengan Huruf</h1>
+        </div>
+        <div class="big-icon">🔢</div>
+      </div>
+      <div class="content-area">
+        <div class="grid-2">
+          <div class="card card-blue">
+            <h2>📊 Nilai & Posisi Angka:</h2>
+            <ul style="font-size:21px;">
+              <li><b>1</b> = satu (satuan)</li>
+              <li><b>10</b> = sepuluh (puluhan)</li>
+              <li><b>100</b> = seratus (ratusan)</li>
+              <li><b>1.000</b> = seribu (ribuan)</li>
+              <li><b>10.000</b> = sepuluh ribu (puluh ribuan)</li>
+              <li><b>100.000</b> = seratus ribu (ratus ribuan)</li>
+              <li><b>1.000.000</b> = satu juta (jutaan)</li>
+            </ul>
+          </div>
+          <div class="card card-amber">
+            <h2>✍️ Mengubah ke Huruf:</h2>
+            <p>Contoh: <span class="highlight">Rp14.300,00</span></p>
+            <ol style="margin-top:10px; font-size:21px;">
+              <li>Baca tiap kelompok: <b>14</b> dibaca <i>"empat belas"</i> + <i>"ribu"</i>; <b>300</b> dibaca <i>"tiga ratus"</i>.</li>
+              <li>Tambahkan kata <b>"rupiah"</b> di akhir.</li>
+              <li>Hasilnya: <b>empat belas ribu tiga ratus rupiah</b>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bab 5: Bertukar dan Membayar</span>
+        <span>Slide 7 dari 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: MENGENAL TEKS PROSEDUR -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="badge">Bagian D • Teks Prosedur</span>
+          <h1 class="slide-title">Apa Itu Teks Prosedur?</h1>
+        </div>
+        <div class="big-icon">📋</div>
+      </div>
+      <div class="content-area">
+        <div class="card card-green">
+          <h2>📌 Pengertian Teks Prosedur:</h2>
+          <p style="font-size:25px;">
+            <b>Prosedur</b> adalah tahap kegiatan untuk menyelesaikan suatu aktivitas.<br>
+            <b>Teks prosedur</b> adalah teks yang berisi <span class="highlight">petunjuk melakukan sesuatu secara urut</span>, sehingga pembaca dapat melakukannya dengan benar.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card card-amber" style="text-align:center;">
+            <div class="big-icon">🐷</div>
+            <h2>Contoh 1</h2>
+            <p>Petunjuk membuat celengan</p>
+          </div>
+          <div class="card card-blue" style="text-align:center;">
+            <div class="big-icon">🏦</div>
+            <h2>Contoh 2</h2>
+            <p>Cara menabung di bank</p>
+          </div>
+          <div class="card card-pink" style="text-align:center;">
+            <div class="big-icon">🧼</div>
+            <h2>Contoh 3</h2>
+            <p>Cara mencuci tangan</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bab 5: Bertukar dan Membayar</span>
+        <span>Slide 8 dari 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: EMPAT CIRI TEKS PROSEDUR -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="badge">Bagian D • Ciri Kebahasaan</span>
+          <h1 class="slide-title">Empat Ciri Teks Prosedur</h1>
+        </div>
+        <div class="big-icon">🔍</div>
+      </div>
+      <div class="content-area">
+        <div class="grid-2">
+          <div class="card card-amber">
+            <h2>1️⃣ Kalimat Perintah</h2>
+            <p>Menggunakan kalimat perintah.<br><i>Contoh: "Potonglah kertas karton."</i></p>
+          </div>
+          <div class="card card-green">
+            <h2>2️⃣ Kata Kerja Aktif</h2>
+            <p>Menggunakan kata kerja tindakan.<br><i>Contoh: potong, tempel, hias, tulis.</i></p>
+          </div>
+          <div class="card card-blue">
+            <h2>3️⃣ Langkah Berurutan</h2>
+            <p>Berisi langkah-langkah yang urut dari awal sampai selesai.</p>
+          </div>
+          <div class="card card-pink">
+            <h2>4️⃣ Kata Penghubung Urutan</h2>
+            <p>Menggunakan kata hubung: <b>pertama, kemudian, selanjutnya, terakhir</b>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bab 5: Bertukar dan Membayar</span>
+        <span>Slide 9 dari 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: TIGA BAGIAN TEKS PROSEDUR & PENUTUP -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="badge">Bagian D • Struktur Teks</span>
+          <h1 class="slide-title">Tiga Bagian Teks Prosedur</h1>
+        </div>
+        <div class="big-icon">🏆</div>
+      </div>
+      <div class="content-area">
+        <div class="grid-3">
+          <div class="card card-green">
+            <div class="big-icon">1️⃣</div>
+            <h2>Tujuan</h2>
+            <p>Menjelaskan <b>apa yang ingin dicapai</b> atau dibuat dari kegiatan tersebut.</p>
+          </div>
+          <div class="card card-amber">
+            <div class="big-icon">2️⃣</div>
+            <h2>Alat & Bahan</h2>
+            <p>Persyaratan dan perlengkapan: <b>apa saja yang harus disiapkan</b> sebelum mulai.</p>
+          </div>
+          <div class="card card-blue">
+            <div class="big-icon">3️⃣</div>
+            <h2>Langkah-Langkah</h2>
+            <p>Tahapan kegiatan yang dilakukan <b>secara berurutan</b> hingga selesai.</p>
+          </div>
+        </div>
+        <div class="card" style="background:#047857; color:white; text-align:center; border:none;">
+          <p style="color:white; font-size:25px; font-weight:800;">
+            🌟 Hebat! Kamu sudah menguasai Bab 5: Bertukar dan Membayar! 🌟
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bab 5: Bertukar dan Membayar</span>
+        <span>Slide 10 dari 10</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      counter.textContent = `Slide ${index + 1} / ${slides.length}`;
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    // Navigasi menggunakan tombol panah keyboard
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+  </script>
+</body>
+</html>
